@@ -1,0 +1,422 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #ff758c,
+        #ff7eb3,
+        #c084fc,
+        #8b5cf6
+    );
+
+    background-size: 300% 300%;
+    animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* CORAZONES */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(255,255,255,0.8);
+    animation: floatUp linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* TARJETA */
+
+.container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 550px;
+
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+
+    box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+}
+
+/* CORAZÓN PRINCIPAL */
+
+.heart-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* TEXTOS */
+
+h1 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 15px;
+    text-shadow: 2px 3px 8px rgba(0,0,0,0.2);
+}
+
+.subtitle {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+/* BOTONES */
+
+.buttons {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 110px;
+}
+
+button {
+    width: 100%;
+    min-width: 0;
+
+    height: 55px;
+
+    border: none;
+    border-radius: 50px;
+
+    font-weight: bold;
+    font-size: 17px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* BOTÓN SÍ */
+
+#yesBtn {
+    background: #ff1744;
+    color: white;
+
+    height: 55px;
+    font-size: 18px;
+
+    position: relative;
+    z-index: 5;
+
+    transition:
+        height 0.3s ease,
+        font-size 0.3s ease,
+        background 0.3s ease;
+}
+
+#yesBtn:hover {
+    background: #e6003d;
+}
+
+/* BOTÓN NO */
+
+#noBtn {
+    background: white;
+    color: #ff4081;
+
+    height: 55px;
+    font-size: 15px;
+
+    position: relative;
+    z-index: 6;
+
+    transition: background 0.2s ease;
+}
+
+#noBtn:hover {
+    background: #ffe4ef;
+}
+
+/* PIE */
+
+.footer {
+    color: white;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+/* PANTALLA FINAL */
+
+.success {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 10;
+
+    background: linear-gradient(
+        135deg,
+        #ff758c,
+        #c084fc,
+        #ff7eb3
+    );
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 25px;
+    padding-bottom: max(25px, env(safe-area-inset-bottom));
+}
+
+.success-content {
+    width: 100%;
+    max-width: 500px;
+    animation: appear 1s ease;
+}
+
+.success h1 {
+    font-size: 38px;
+}
+
+.success p {
+    color: white;
+    font-size: 20px;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+.success span {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.big-heart {
+    font-size: 100px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =================================
+   VERSIÓN MÓVIL
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 18px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 35px 20px;
+        border-radius: 25px;
+    }
+
+    .heart-icon {
+        font-size: 55px;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-size: clamp(25px, 7vw, 32px);
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .buttons {
+        gap: 12px;
+        min-height: 100px;
+    }
+
+    button {
+        border-radius: 40px;
+        padding: 5px;
+        font-size: 15px;
+    }
+
+    #yesBtn {
+        font-size: 17px;
+        height: 55px;
+    }
+
+    #noBtn {
+        font-size: 14px;
+        height: 55px;
+    }
+
+    .footer {
+        font-size: 12px;
+        margin-top: 25px;
+    }
+
+    .success {
+        padding: 20px;
+    }
+
+    .success h1 {
+        font-size: 29px;
+    }
+
+    .success p {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .success span {
+        font-size: 23px;
+    }
+
+    .big-heart {
+        font-size: 85px;
+    }
+}
+
+/* MÓVILES MUY PEQUEÑOS */
+
+@media screen and (max-width: 360px) {
+
+    .container {
+        padding: 30px 14px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+
+    #yesBtn {
+        font-size: 16px;
+    }
+
+    #noBtn {
+        font-size: 13px;
+    }
+}
+
+/* PANTALLAS BAJAS */
+
+@media screen and (max-height: 650px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .heart-icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        margin-bottom: 10px;
+    }
+
+    .buttons {
+        min-height: 80px;
+    }
+
+    .footer {
+        margin-top: 15px;
+    }
+}
